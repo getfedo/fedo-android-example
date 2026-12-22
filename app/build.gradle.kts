@@ -8,24 +8,30 @@ plugins {
 // local.properties and falls back to an empty string, so a clean clone and CI
 // still build; the app detects the blank key at startup and carries on without
 // the SDK. Get a key at https://app.getfedo.com — see local.properties.example.
-val fedoApiKey: String = providers.fileContents(
-    rootProject.layout.projectDirectory.file("local.properties"),
-).asText.map { contents ->
-    contents.lineSequence()
-        .map(String::trim)
-        .firstOrNull { it.startsWith("FEDO_API_KEY=") }
-        ?.substringAfter('=')
-        ?.trim()
-        .orEmpty()
-}.getOrElse("")
+val fedoApiKey: String =
+    providers
+        .fileContents(
+            rootProject.layout.projectDirectory.file("local.properties"),
+        ).asText
+        .map { contents ->
+            contents
+                .lineSequence()
+                .map(String::trim)
+                .firstOrNull { it.startsWith("FEDO_API_KEY=") }
+                ?.substringAfter('=')
+                ?.trim()
+                .orEmpty()
+        }.getOrElse("")
 
 // CI runs with -PwarningsAsErrors=true so the zero-warning rule the contributing
 // guide states is enforced rather than hoped for. Local builds stay warnings-only.
 kotlin {
     compilerOptions {
-        allWarningsAsErrors = providers.gradleProperty("warningsAsErrors")
-            .map(String::toBoolean)
-            .orElse(false)
+        allWarningsAsErrors =
+            providers
+                .gradleProperty("warningsAsErrors")
+                .map(String::toBoolean)
+                .orElse(false)
     }
 }
 
