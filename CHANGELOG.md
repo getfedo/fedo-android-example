@@ -3,8 +3,18 @@
 Notable changes to ModelPulse, the Fedo Android example app. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-ModelPulse versions follow the Fedo SDK's minor version: 0.5.x builds against
-`com.getfedo:sdk-android` 0.5.x.
+ModelPulse versions follow the Fedo SDK's minor version: 0.7.x builds against
+`com.getfedo:sdk-android` 0.7.x.
+
+## [0.7.0] - 2026-12-22
+
+Targets `com.getfedo:sdk-android:0.7.0`. There is no 0.6.0 release.
+
+### Fedo SDK
+
+- The "Powered by Fedo" badge is now shown or hidden based on your Fedo
+  subscription plan. The backend decides, so there is nothing to change in
+  your code.
 
 ## [0.5.0] - 2026-10-25
 
@@ -66,4 +76,5 @@ New in the SDK, in short:
   them all), contributing guide, security policy, MIT license, and the
   project specs and decisions under `specs/`.
 
+[0.7.0]: https://github.com/getfedo/fedo-android-example/releases/tag/v0.7.0
 [0.5.0]: https://github.com/getfedo/fedo-android-example/releases/tag/v0.5.0
