@@ -8,13 +8,17 @@ ModelPulse versions follow the Fedo SDK's minor version: 0.7.x builds against
 
 ## [0.7.0] - 2026-12-22
 
-Targets `com.getfedo:sdk-android:0.7.0`. There is no 0.6.0 release.
+Targets `com.getfedo:sdk-android:0.7.0`.
 
 ### Fedo SDK
 
 - The "Powered by Fedo" badge is now shown or hidden based on your Fedo
   subscription plan. The backend decides, so there is nothing to change in
   your code.
+
+## [0.6.0]
+
+Skipped
 
 ## [0.5.0] - 2026-10-25
 
